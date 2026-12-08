@@ -60,7 +60,7 @@ function ComparisonTable({ value }: { value: TableValue }) {
 
 const localize = (href: string, lang?: Lang) => {
   if (!lang || href.startsWith('//')) return href
-  const internal = href === '/' || /^\/(guides|provinces|tools)(\/|$)/.test(href)
+  const internal = /^\/(guides|provinces|tools)(\/|\?|#|$)/.test(href) || /^\/(\?|#|$)/.test(href)
   return internal ? `/${lang}${href === '/' ? '' : href}` : href
 }
 
