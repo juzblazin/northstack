@@ -58,8 +58,11 @@ function ComparisonTable({ value }: { value: TableValue }) {
   )
 }
 
-const localize = (href: string, lang?: Lang) =>
-  lang && href.startsWith('/') && !href.startsWith('/en') && !href.startsWith('/fr') && !href.startsWith('/assets') && !href.startsWith('/_next') ? `/${lang}${href}` : href
+const localize = (href: string, lang?: Lang) => {
+  if (!lang || href.startsWith('//')) return href
+  const internal = href === '/' || /^\/(guides|provinces|tools)(\/|$)/.test(href)
+  return internal ? `/${lang}${href === '/' ? '' : href}` : href
+}
 
 function CtaBlock({ value, lang }: { value: CtaValue; lang?: Lang }) {
   return (
