@@ -28,7 +28,7 @@ export default function Nav({ lang }: { lang: Lang }) {
     <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setOpen(null)} onKeyDown={(e) => e.key === 'Escape' && setOpen(null)}>
       <div className={clsx('transition-all duration-300', scrolled || open ? 'border-b border-line bg-canvas/75 backdrop-blur-xl' : 'border-b border-transparent bg-transparent')}>
         <div className="mx-auto flex h-16 max-w-[1440px] items-center px-5 sm:px-10 lg:px-[100px]">
-          <Logo className="text-[20px]" />
+          <Logo className="text-[20px]" href={p || `/${lang}`} />
           <nav className="ml-12 hidden items-center gap-1 lg:flex">
             {nav.map((g) => g.items ? (
               <div key={g.label} className="nav-item flex items-center" onMouseEnter={() => setOpen(g.label)}>

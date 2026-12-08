@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Clock } from 'lucide-react'
 import { canonicalPath, type Article, type Pillar } from '../../lib/types'
+import type { Lang } from '../../i18n'
 
 export function SectionHeading({ kicker, title, sub }: { kicker?: string; title: string; sub?: string }) {
   return (
@@ -12,10 +13,10 @@ export function SectionHeading({ kicker, title, sub }: { kicker?: string; title:
   )
 }
 
-export function ArticleCard({ a, showPillar = true }: { a: Article; showPillar?: boolean }) {
+export function ArticleCard({ a, lang, showPillar = true }: { a: Article; lang: Lang; showPillar?: boolean }) {
   return (
     <Link
-      href={canonicalPath(a)}
+      href={`/${lang}${canonicalPath(a)}`}
       className="group flex h-full flex-col rounded-[22px] border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
     >
       <div className="flex items-center gap-3 text-[11.5px] font-mono tracking-[0.1em] text-muted uppercase">
@@ -32,10 +33,10 @@ export function ArticleCard({ a, showPillar = true }: { a: Article; showPillar?:
   )
 }
 
-export function PillarCard({ p }: { p: Pillar; count?: number }) {
+export function PillarCard({ p, lang }: { p: Pillar; count?: number; lang: Lang }) {
   return (
     <Link
-      href={`/guides/${p.key}`}
+      href={`/${lang}/guides/${p.key}`}
       className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
     >
       <div className="absolute -top-16 -right-16 size-40 rounded-full bg-primary/10" aria-hidden="true" />

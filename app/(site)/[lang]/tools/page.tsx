@@ -1,16 +1,21 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Calculator, ListChecks } from 'lucide-react'
-import { SectionHeading } from '../../../src/components/portal/Cards'
-import Breadcrumbs from '../../../src/components/portal/Breadcrumbs'
-import JsonLd from '../../../src/components/portal/JsonLd'
-import { breadcrumbJsonLd } from '../../../src/lib/seo'
+import { SectionHeading } from '@/src/components/portal/Cards'
+import Breadcrumbs from '@/src/components/portal/Breadcrumbs'
+import JsonLd from '@/src/components/portal/JsonLd'
+import { breadcrumbJsonLd, canonicalUrl, languageAlternates } from '@/src/lib/seo'
+import { isLang } from '@/src/i18n'
 
-export const metadata: Metadata = {
-  title: 'Free Tools for Canadian SMBs',
-  description:
-    'Free interactive tools for Canadian small businesses: a software cost estimator and a provincial compliance checklist for BC, Alberta, Ontario and Quebec.',
-  alternates: { canonical: '/tools' },
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  const path = '/tools'
+  return {
+    title: 'Free Tools for Canadian SMBs',
+    description:
+      'Free interactive tools for Canadian small businesses: a software cost estimator and a provincial compliance checklist for BC, Alberta, Ontario and Quebec.',
+    alternates: { canonical: canonicalUrl(isLang(lang) ? lang : 'en', path), languages: languageAlternates(path) },
+  }
 }
 
 const tools = [
@@ -30,10 +35,12 @@ const tools = [
 
 const wrap = 'mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-[100px]'
 
-export default function ToolsPage() {
+export default async function ToolsPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params
+  if (!isLang(lang)) return null
   const crumbs = [
-    { name: 'Home', href: '/' },
-    { name: 'Tools', href: '/tools' },
+    { name: 'Home', href: `/${lang}` },
+    { name: 'Tools', href: `/${lang}/tools` },
   ]
   return (
     <div className={`${wrap} pt-32 pb-24`}>
@@ -44,7 +51,7 @@ export default function ToolsPage() {
         {tools.map((t) => (
           <Link
             key={t.href}
-            href={t.href}
+            href={`/${lang}${t.href}`}
             className="group flex flex-col rounded-[28px] border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
           >
             <span className="flex size-11 items-center justify-center rounded-xl bg-primary/20 text-electric">

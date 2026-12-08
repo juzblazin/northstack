@@ -1,27 +1,34 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { provinces, provinceCodes } from '../../../src/lib/provinces'
-import { SectionHeading } from '../../../src/components/portal/Cards'
-import Breadcrumbs from '../../../src/components/portal/Breadcrumbs'
-import JsonLd from '../../../src/components/portal/JsonLd'
-import { breadcrumbJsonLd } from '../../../src/lib/seo'
+import { provinces, provinceCodes } from '@/src/lib/provinces'
+import { SectionHeading } from '@/src/components/portal/Cards'
+import Breadcrumbs from '@/src/components/portal/Breadcrumbs'
+import JsonLd from '@/src/components/portal/JsonLd'
+import { breadcrumbJsonLd, canonicalUrl, languageAlternates } from '@/src/lib/seo'
+import { isLang } from '@/src/i18n'
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
-  title: 'Provincial Guides — BC, Alberta, Ontario & Quebec',
-  description:
-    'Province-specific guides for Canadian SMBs: sales tax systems, corporate rates, payroll bodies and grant programs in BC, Alberta, Ontario and Quebec.',
-  alternates: { canonical: '/provinces' },
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  const path = '/provinces'
+  return {
+    title: 'Provincial Guides — BC, Alberta, Ontario & Quebec',
+    description:
+      'Province-specific guides for Canadian SMBs: sales tax systems, corporate rates, payroll bodies and grant programs in BC, Alberta, Ontario and Quebec.',
+    alternates: { canonical: canonicalUrl(isLang(lang) ? lang : 'en', path), languages: languageAlternates(path) },
+  }
 }
 
 const wrap = 'mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-[100px]'
 
-export default async function ProvincesPage() {
+export default async function ProvincesPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params
+  if (!isLang(lang)) return null
   const crumbs = [
-    { name: 'Home', href: '/' },
-    { name: 'Provinces', href: '/provinces' },
+    { name: 'Home', href: `/${lang}` },
+    { name: 'Provinces', href: `/${lang}/provinces` },
   ]
   return (
     <div className={`${wrap} pt-32 pb-24`}>
@@ -35,18 +42,18 @@ export default async function ProvincesPage() {
 
       <div className="mt-14 grid gap-4 md:grid-cols-2">
         {provinceCodes.map((c) => (
-          <ProvinceCard key={c} code={c} />
+          <ProvinceCard key={c} code={c} lang={lang} />
         ))}
       </div>
     </div>
   )
 }
 
-function ProvinceCard({ code }: { code: (typeof provinceCodes)[number] }) {
+function ProvinceCard({ code, lang }: { code: (typeof provinceCodes)[number]; lang: string }) {
   const p = provinces[code]
   return (
     <Link
-      href={`/provinces/${code}`}
+      href={`/${lang}/provinces/${code}`}
       className="group flex flex-col rounded-[28px] border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
     >
       <div className="flex items-baseline justify-between">
