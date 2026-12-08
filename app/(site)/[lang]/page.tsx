@@ -1,25 +1,30 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Calculator, CheckCircle2, ListChecks } from 'lucide-react'
-import ProvinceFlag from '../../src/components/portal/ProvinceFlag'
-import { Reveal } from '../../src/components/ui'
-import { ArticleCard, PillarCard, SectionHeading } from '../../src/components/portal/Cards'
-import Faq from '../../src/components/portal/Faq'
-import JsonLd from '../../src/components/portal/JsonLd'
-import LeadForm from '../../src/components/portal/LeadForm'
-import { getArticles } from '../../src/lib/articles'
-import { pillarKeys, pillars } from '../../src/lib/pillars'
-import { provinces, provinceCodes } from '../../src/lib/provinces'
-import { faqJsonLd, organizationJsonLd } from '../../src/lib/seo'
-import { homeFaqs } from '../../src/data'
-import { isLang, t } from '../../src/i18n'
+import ProvinceFlag from '@/src/components/portal/ProvinceFlag'
+import { Reveal } from '@/src/components/ui'
+import { ArticleCard, PillarCard, SectionHeading } from '@/src/components/portal/Cards'
+import Faq from '@/src/components/portal/Faq'
+import JsonLd from '@/src/components/portal/JsonLd'
+import LeadForm from '@/src/components/portal/LeadForm'
+import { getArticles } from '@/src/lib/articles'
+import { pillarKeys, pillars } from '@/src/lib/pillars'
+import { provinces, provinceCodes } from '@/src/lib/provinces'
+import { canonicalUrl, faqJsonLd, languageAlternates, organizationJsonLd } from '@/src/lib/seo'
+import { homeFaqs } from '@/src/data'
+import { isLang, t } from '@/src/i18n'
 import { notFound } from 'next/navigation'
 
-export const metadata: Metadata = {
-  title: 'NorthStack — Guides & Tools for Canadian Small Businesses',
-  description:
-    'Answer-first guides and free tools for Canadian SMBs: tax compliance, software stacks, provincial employment rules and non-dilutive funding — for BC, Alberta, Ontario and Quebec.',
-  alternates: { canonical: '/en', languages: { 'en-CA': '/en', 'fr-CA': '/fr' } },
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params
+  const fr = lang === 'fr'
+  return {
+    title: fr ? 'NorthStack — Guides et outils pour les PME canadiennes' : 'NorthStack — Guides & Tools for Canadian Small Businesses',
+    description: fr
+      ? 'Des guides qui répondent directement et des outils gratuits pour les PME canadiennes : conformité fiscale, logiciels, règles provinciales du travail et financement non dilutif — pour la C.-B., l’Alberta, l’Ontario et le Québec.'
+      : 'Answer-first guides and free tools for Canadian SMBs: tax compliance, software stacks, provincial employment rules and non-dilutive funding — for BC, Alberta, Ontario and Quebec.',
+    alternates: { canonical: canonicalUrl(isLang(lang) ? lang : 'en', ''), languages: languageAlternates('') },
+  }
 }
 
 const wrap = 'mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-[100px]'
@@ -54,7 +59,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               <MapleLeaf className="size-3.5" /> {lang === 'fr' ? 'Portail de ressources pour PME canadiennes' : 'Canadian SMB resource portal'}
             </div>
             <h1 className="display-xl mx-auto mt-7 max-w-[900px] text-[44px] sm:text-[64px] lg:text-[76px]">
-              {lang === 'fr' ? <>Des réponses aux questions des <span className="text-grad">fondateurs canadiens.</span></> : <>Answers for the questions <span className="text-grad">Canadian founders.</span></>}
+              {lang === 'fr' ? <>Des réponses aux questions des <span className="text-grad">fondateurs canadiens.</span></> : <>Answers to the questions <span className="text-grad">Canadian founders ask.</span></>}
             </h1>
             <p className="mx-auto mt-7 max-w-[640px] text-[18px] leading-[1.65] text-ink-soft">
               {lang === 'fr'
@@ -81,7 +86,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {pillarKeys.map((k, i) => (
             <Reveal key={k} delay={i * 0.07} className="h-full">
-              <PillarCard p={pillars[k]} />
+              <PillarCard p={pillars[k]} lang={lang} />
             </Reveal>
           ))}
         </div>
@@ -100,7 +105,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {latest.map((a, i) => (
             <Reveal key={a.slug} delay={(i % 3) * 0.07} className="h-full">
-              <ArticleCard a={a} />
+              <ArticleCard a={a} lang={lang} />
             </Reveal>
           ))}
         </div>

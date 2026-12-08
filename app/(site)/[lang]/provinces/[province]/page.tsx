@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowRight, Landmark, Scale, HandCoins } from 'lucide-react'
-import { isProvince, provinces, provinceCodes } from '../../../../src/lib/provinces'
-import { getArticlesByProvince } from '../../../../src/lib/articles'
-import { ArticleCard, SectionHeading } from '../../../../src/components/portal/Cards'
-import Breadcrumbs from '../../../../src/components/portal/Breadcrumbs'
-import JsonLd from '../../../../src/components/portal/JsonLd'
-import { breadcrumbJsonLd } from '../../../../src/lib/seo'
-import LeadForm from '../../../../src/components/portal/LeadForm'
+import { isProvince, provinces, provinceCodes } from '@/src/lib/provinces'
+import { getArticlesByProvince } from '@/src/lib/articles'
+import { ArticleCard, SectionHeading } from '@/src/components/portal/Cards'
+import Breadcrumbs from '@/src/components/portal/Breadcrumbs'
+import JsonLd from '@/src/components/portal/JsonLd'
+import { breadcrumbJsonLd, canonicalUrl, languageAlternates } from '@/src/lib/seo'
+import { isLang } from '@/src/i18n'
+import LeadForm from '@/src/components/portal/LeadForm'
 
 export const revalidate = 3600
 
@@ -16,28 +17,29 @@ export function generateStaticParams() {
   return provinceCodes.map((province) => ({ province }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ province: string }> }): Promise<Metadata> {
-  const { province } = await params
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; province: string }> }): Promise<Metadata> {
+  const { lang, province } = await params
   if (!isProvince(province)) return {}
   const p = provinces[province]
+  const path = `/provinces/${province}`
   return {
     title: `Small Business Rules in ${p.name} — Tax, Payroll & Grants`,
     description: `${p.name} hub for Canadian SMBs: ${p.salesTax.label} at ${p.salesTax.rate}, ${p.smallBizRate} small business rate, ${p.workersComp} registration, and provincial grant programs.`,
-    alternates: { canonical: `/provinces/${province}` },
+    alternates: { canonical: canonicalUrl(isLang(lang) ? lang : 'en', path), languages: languageAlternates(path) },
   }
 }
 
 const wrap = 'mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-[100px]'
 
-export default async function ProvincePage({ params }: { params: Promise<{ province: string }> }) {
-  const { province } = await params
-  if (!isProvince(province)) notFound()
+export default async function ProvincePage({ params }: { params: Promise<{ lang: string; province: string }> }) {
+  const { lang, province } = await params
+  if (!isLang(lang) || !isProvince(province)) notFound()
   const p = provinces[province]
   const articles = await getArticlesByProvince(province)
   const crumbs = [
-    { name: 'Home', href: '/' },
-    { name: 'Provinces', href: '/provinces' },
-    { name: p.name, href: `/provinces/${province}` },
+    { name: 'Home', href: `/${lang}` },
+    { name: 'Provinces', href: `/${lang}/provinces` },
+    { name: p.name, href: `/${lang}/provinces/${province}` },
   ]
 
   return (
@@ -86,7 +88,7 @@ export default async function ProvincePage({ params }: { params: Promise<{ provi
             <h2 className="text-[19px] font-semibold">{p.name} compliance checklist</h2>
             <p className="mt-1 text-[14px] text-ink-soft">{p.checklist.reduce((n, g) => n + g.tasks.length, 0)} tasks across registration, payroll and annual filings.</p>
           </div>
-          <Link href="/tools/tax-compliance-checklist" className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-[14px] font-semibold text-white transition hover:bg-[#f04a3e]">
+          <Link href={`/${lang}/tools/tax-compliance-checklist`} className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-[14px] font-semibold text-white transition hover:bg-[#f04a3e]">
             Open checklist <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         </div>
@@ -98,7 +100,7 @@ export default async function ProvincePage({ params }: { params: Promise<{ provi
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((a) => (
-            <ArticleCard key={a.slug} a={a} />
+            <ArticleCard key={a.slug} a={a} lang={lang} />
           ))}
         </div>
         {articles.length === 0 && (

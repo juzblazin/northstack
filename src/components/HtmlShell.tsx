@@ -1,21 +1,12 @@
-import type { Metadata } from 'next'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import '@fontsource-variable/plus-jakarta-sans'
 import '@fontsource-variable/noto-sans-khmer'
-import './globals.css'
+import '../../app/globals.css'
 
-export const metadata: Metadata = {
-  title: {
-    default: 'NorthStack — Guides & Tools for Canadian Small Businesses',
-    template: '%s | NorthStack',
-  },
-  icons: { icon: [{ url: '/assets/northstack-mark.svg', type: 'image/svg+xml' }] },
-}
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function HtmlShell({ lang, children }: { lang: string; children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body>
         <script
           dangerouslySetInnerHTML={{

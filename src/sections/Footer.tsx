@@ -14,7 +14,7 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-[100px]">
         <div className="wavy-line" />
         <div className="mt-12 flex flex-col gap-6 md:flex-row md:items-center">
-          <Logo className="text-[26px]" />
+          <Logo className="text-[26px]" href={`/${lang}`} />
           <p className="text-[17px] text-ink-soft md:ml-8">{brand.tagline}</p>
           <div className="flex gap-5 text-ink md:ml-auto">{[X, In, Ig].map((I, i) => <a key={i} href="#" className="transition hover:opacity-60" aria-label="Social link"><I /></a>)}</div>
         </div>

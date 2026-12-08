@@ -18,9 +18,9 @@ export function BrandMark({ className, style }: { className?: string; style?: CS
 }
 export const HavenMark = BrandMark
 
-export function Logo({ className, markClass }: { className?: string; markClass?: string }) {
+export function Logo({ className, markClass, href = '/' }: { className?: string; markClass?: string; href?: string }) {
   return (
-    <Link href="/" className={clsx('flex items-center gap-[0.35em] font-display font-extrabold tracking-[-0.01em] text-ink uppercase', className)}>
+    <Link href={href} className={clsx('flex items-center gap-[0.35em] font-display font-extrabold tracking-[-0.01em] text-ink uppercase', className)}>
       <BrandMark className={clsx('size-[1.15em]', markClass)} />
       <span>NorthStack</span>
     </Link>

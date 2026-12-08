@@ -8,7 +8,7 @@ export function proxy(req: NextRequest) {
   if (SKIP.test(pathname) || LOCALIZED.test(pathname)) return NextResponse.next()
   const url = req.nextUrl.clone()
   url.pathname = `/en${pathname === '/' ? '' : pathname}`
-  return NextResponse.redirect(url)
+  return NextResponse.redirect(url, 308)
 }
 
 export const config = { matcher: ['/((?!_next).*)'] }
