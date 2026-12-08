@@ -4,7 +4,7 @@ import { isLang, langs } from '@/src/i18n'
 import Nav from '@/src/sections/Nav'
 import { Footer } from '@/src/sections/Footer'
 import HtmlShell from '@/src/components/HtmlShell'
-import { siteUrl, ogImage } from '@/src/lib/seo'
+import { siteUrl, siteName, ogImage } from '@/src/lib/seo'
 
 export function generateStaticParams() {
   return langs.map((lang) => ({ lang }))
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: '%s | NorthStack',
   },
   icons: { icon: [{ url: '/assets/northstack-mark.svg', type: 'image/svg+xml' }] },
-  openGraph: { images: [{ url: ogImage, width: 1200, height: 630 }] },
+  openGraph: { type: 'website', siteName, images: [{ url: ogImage, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', images: [ogImage] },
 }
 

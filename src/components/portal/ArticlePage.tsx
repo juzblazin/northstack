@@ -43,7 +43,7 @@ export default async function ArticlePage({ article, lang }: { article: Article;
         </div>
 
         <div className="mt-4">
-          <PortableText value={article.body} />
+          <PortableText value={article.body} lang={lang} />
         </div>
 
         <section aria-labelledby="faq-heading" className="mt-14">

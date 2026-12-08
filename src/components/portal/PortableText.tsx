@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { PortableText as PT, type PortableTextComponents } from '@portabletext/react'
 import type { TypedObject } from '@portabletext/types'
+import type { Lang } from '../../i18n'
 import { AlertTriangle, Info, Lightbulb, ArrowRight } from 'lucide-react'
 
 type CalloutValue = { tone?: 'info' | 'warn' | 'tip'; title?: string; body?: string }
@@ -57,14 +58,17 @@ function ComparisonTable({ value }: { value: TableValue }) {
   )
 }
 
-function CtaBlock({ value }: { value: CtaValue }) {
+const localize = (href: string, lang?: Lang) =>
+  lang && href.startsWith('/') && !href.startsWith('/en') && !href.startsWith('/fr') && !href.startsWith('/assets') && !href.startsWith('/_next') ? `/${lang}${href}` : href
+
+function CtaBlock({ value, lang }: { value: CtaValue; lang?: Lang }) {
   return (
     <div className="my-10 rounded-[24px] border border-primary/30 bg-[linear-gradient(140deg,rgba(232,58,46,.3),rgba(232,58,46,.12)_60%,transparent)] p-7 sm:p-9">
       <h3 className="display-lg text-[26px] sm:text-[30px]">{value.heading}</h3>
       {value.body && <p className="mt-3 max-w-[520px] text-[15.5px] leading-[1.65] text-ink-soft">{value.body}</p>}
       {value.href && (
         <Link
-          href={value.href}
+          href={localize(value.href, lang)}
           className="group mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-[14px] font-semibold text-white transition hover:bg-[#f04a3e]"
         >
           {value.buttonLabel ?? 'Learn more'}
@@ -75,7 +79,7 @@ function CtaBlock({ value }: { value: CtaValue }) {
   )
 }
 
-const components: PortableTextComponents = {
+const makeComponents = (lang?: Lang): PortableTextComponents => ({
   block: {
     normal: ({ children }) => <p className="my-5 text-[16.5px] leading-[1.75] text-ink-soft">{children}</p>,
     h2: ({ children }) => <h2 className="display-lg mt-12 mb-4 text-[30px] sm:text-[34px]">{children}</h2>,
@@ -107,7 +111,8 @@ const components: PortableTextComponents = {
       <code className="rounded-md border border-line bg-white/5 px-1.5 py-0.5 font-mono text-[0.85em] text-electric light:bg-black/[0.05]">{children}</code>
     ),
     link: ({ children, value }) => {
-      const href = (value as { href?: string })?.href ?? '#'
+      const raw = (value as { href?: string })?.href ?? '#'
+      const href = localize(raw, lang)
       const internal = href.startsWith('/')
       return internal ? (
         <Link href={href} className="text-electric underline decoration-electric/40 underline-offset-4 transition hover:decoration-electric">
@@ -128,10 +133,10 @@ const components: PortableTextComponents = {
   types: {
     callout: Callout,
     comparisonTable: ComparisonTable,
-    cta: CtaBlock,
+    cta: (props) => <CtaBlock {...props} lang={lang} />,
   },
-}
+})
 
-export default function PortableText({ value }: { value: TypedObject[] }) {
-  return <PT value={value} components={components} />
+export default function PortableText({ value, lang }: { value: TypedObject[]; lang?: Lang }) {
+  return <PT value={value} components={makeComponents(lang)} />
 }

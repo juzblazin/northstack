@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import HtmlShell from '../../src/components/HtmlShell'
-import { siteUrl, ogImage } from '../../src/lib/seo'
+import { siteUrl, siteName, ogImage } from '../../src/lib/seo'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: '%s | NorthStack',
   },
   icons: { icon: [{ url: '/assets/northstack-mark.svg', type: 'image/svg+xml' }] },
-  openGraph: { images: [{ url: ogImage, width: 1200, height: 630 }] },
+  openGraph: { type: 'website', siteName, images: [{ url: ogImage, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', images: [ogImage] },
 }
 

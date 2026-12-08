@@ -4,7 +4,7 @@ import { pillars } from './pillars'
 import { provinces } from './provinces'
 import type { Lang } from '../i18n'
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://northstack.ca'
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://northstack.ca').replace(/\/+$/, '')
 export const siteName = 'NorthStack'
 export const ogImage = '/assets/og-image.png'
 
