@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-const SKIP = /^\/(_next|api|assets|favicon\.ico|sitemap\.xml|robots\.txt|llms.*\.txt|.*\.\w+)$/
+// Paths the proxy must not touch: API routes, build/platform assets, and any file path (contains a dot).
+const SKIP = /^\/(api|_next|assets)(\/|$)|^\/[^/]+\.\w+$/
 const EN_PREFIXED = /^\/en(\/|$)/
 const FR = /^\/fr(\/|$)/
 
