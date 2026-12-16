@@ -5,25 +5,28 @@ export const articleFr: Record<string, ArticleFr> = {
   'sred-tax-credits-canadian-smb': {
     title: 'Crédits d’impôt SR&ED pour les PME canadiennes : ce qui est admissible',
     excerpt:
-      'Le crédit d’impôt SR&ED offre aux sociétés privées sous contrôle canadien un crédit d’impôt à l’investissement remboursable de 35 % sur les premiers 4,5 M$ de dépenses de R-D admissibles — et 15 % non remboursable au-delà. Si votre équipe résout des problèmes techniques dont le résultat est incertain, vous y êtes probablement admissible.',
+      'Le crédit d’impôt SR&ED offre aux sociétés privées sous contrôle canadien un crédit d’impôt à l’investissement remboursable de 35 % sur les premiers 6 M$ de dépenses de R-D admissibles — et 15 % non remboursable au-delà. Si votre équipe résout des problèmes techniques dont le résultat est incertain, vous y êtes probablement admissible.',
     body: [
       h2('Ce qui compte réellement comme SR&ED'),
       p('Le CRA recherche une investigation systématique menée pour résoudre une incertitude technologique. Les corrections de bogues de routine, les refontes cosmétiques et la saisie de données ne sont pas admissibles. Le prototypage d’un nouvel algorithme, l’ingénierie pour contourner une limite de plateforme ou l’expérimentation dont le résultat était réellement incertain le sont généralement.'),
       callout('Le critère n’est pas la réussite du projet — c’est l’incapacité de professionnels compétents à prévoir le résultat à l’avance. Les expériences ratées génèrent quand même des dépenses admissibles.', 'tip', 'Le travail raté compte'),
       h2('Taux de crédit : SPCC vs autres sociétés'),
       table(
-        ['Type de demandeur', 'Premiers 4,5 M$ de dépenses', 'Au-delà de 4,5 M$', 'Remboursable ?'],
+        ['Type de demandeur', 'Premiers 6 M$ de dépenses', 'Au-delà de 6 M$', 'Remboursable ?'],
         [
-          ['SPCC (société privée sous contrôle canadien)', '35 %', '15 %', 'Oui, entièrement remboursable pour la plupart des SPCC'],
-          ['Société publique / sous contrôle étranger', '15 %', '15 %', 'Non — réduit seulement l’impôt à payer'],
+          ['SPCC (société privée sous contrôle canadien)', '35 %', '15 %', 'Oui — remboursable pour la plupart des SPCC'],
+          ['Société publique canadienne admissible', '35 %', '15 %', 'Non — non remboursable'],
+          ['Autre société / sous contrôle étranger', '15 %', '15 %', 'Non — réduit seulement l’impôt à payer'],
           ['Particuliers / sociétés de personnes', '15 %', '15 %', 'Partiellement'],
         ]
       ),
+      callout('La limite de dépenses de 6 M$ s’applique aux années d’imposition commençant après le 15 décembre 2024 (3 M$ avant). Elle diminue progressivement lorsque le capital imposable utilisé au Canada de l’année précédente passe de 15 M$ à 75 M$, et doit être partagée entre sociétés associées.', 'info', 'Limite et plafonnement'),
       h2('Dépenses admissibles'),
       li('Salaires et traitements des employés qui exécutent ou supervisent directement la R-D'),
       li('Matériaux consommés ou transformés dans l’expérimentation'),
       li('80 % des paiements à des sous-traitants sans lien de dépendance qui réalisent des travaux SR&ED pour votre compte'),
       li('Frais généraux selon la méthode forfaitaire (55 % des salaires directs) ou la méthode traditionnelle détaillée'),
+      li('Dépenses en capital pour des biens amortissables acquis après le 15 décembre 2024 — rétablies comme dépenses admissibles par le budget de 2025'),
       h2('Les erreurs qui déclenchent des examens'),
       p('Les trois problèmes les plus fréquents : réclamer le salaire entier d’un employé plutôt que ses heures réelles de R-D, produire la demande sans documentation contemporaine (feuilles de temps, commits, journaux d’essais) et décrire un objectif commercial plutôt qu’une incertitude technologique dans la déclaration T661.'),
       callout('Tenez un journal léger tout au long de l’année — expériences datées, hypothèses et résultats. Reconstituer un an de travail au moment de la déclaration, c’est là que les demandes s’effondrent.', 'warn', 'L’habitude de documentation'),

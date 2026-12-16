@@ -31,6 +31,10 @@ npm run build
 npm run deploy
 ```
 
+## Newsletter signups
+
+`POST /api/lead` stores every signup durably in `northstack-opennext-cache` under the `leads/` prefix and also forwards it to `LEAD_WEBHOOK_URL` when that variable is set on the Worker (any provider endpoint — Mailchimp, Kit, Zapier, etc.). Set it as a Worker variable/secret when the email provider is chosen; it is intentionally not a `NEXT_PUBLIC_*` variable.
+
 Run these commands on macOS or Linux. The deploy script uses OpenNext's supported `--rclone` cache upload and sets `RCLONE_S3_NO_CHECK_BUCKET=true`, as required for R2 object-only credentials. This avoids its default temporary cache-upload Worker, so the developer does not need permission to create other Workers. It does not configure Cloudflare Workers Builds or change the member's account roles.
 
 Sources: [OpenNext CLI](https://opennext.js.org/cloudflare/cli), [Cloudflare Worker permissions](https://developers.cloudflare.com/workers/authorization/), [R2 authentication](https://developers.cloudflare.com/r2/api/tokens/), [Rclone with R2 object permissions](https://developers.cloudflare.com/r2/examples/rclone/).

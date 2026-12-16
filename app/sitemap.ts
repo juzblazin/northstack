@@ -5,9 +5,24 @@ import { provinceCodes } from '../src/lib/provinces'
 import { canonicalPath } from '../src/lib/types'
 import { abs } from '../src/lib/seo'
 
+// Date the site's non-article content last changed. Bump when hub/company/legal copy is edited.
+const SITE_UPDATED = '2026-12-17'
+
+const languages = (p: string) => ({
+  'en-CA': abs(p || '/'),
+  'fr-CA': abs(`/fr${p}`),
+  'x-default': abs(p || '/'),
+})
+
+/** Emit one <url> per locale so fr URLs are indexed as separate entries with their own loc. */
+const entry = (path: string, lastModified: string, priority: number): MetadataRoute.Sitemap => [
+  { url: abs(path || '/'), lastModified, changeFrequency: 'weekly', priority, alternates: { languages: languages(path) } },
+  { url: abs(`/fr${path}`), lastModified, changeFrequency: 'weekly', priority: Math.max(priority - 0.1, 0.1), alternates: { languages: languages(path) } },
+]
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articles = await getArticles()
-  const paths = [
+  const staticPaths = [
     '',
     '/guides',
     '/provinces',
@@ -23,13 +38,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/disclaimer',
     ...pillarKeys.map((k) => `/guides/${k}`),
     ...provinceCodes.map((c) => `/provinces/${c}`),
-    ...articles.map(canonicalPath),
   ]
-  return paths.map((p) => ({
-    url: abs(p || '/'),
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: p === '' ? 1 : 0.8,
-    alternates: { languages: { 'en-CA': abs(p || '/'), 'fr-CA': abs(`/fr${p}`), 'x-default': abs(p || '/') } },
-  }))
+  return [
+    ...staticPaths.flatMap((p) => entry(p, SITE_UPDATED, p === '' ? 1 : 0.8)),
+    ...articles.flatMap((a) => entry(canonicalPath(a), a.updatedAt ?? a.publishedAt, 0.8)),
+  ]
 }

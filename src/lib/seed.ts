@@ -7,9 +7,9 @@ export const seedArticles: Article[] = [
     title: 'SR&ED Tax Credits for Canadian Small Businesses: What Qualifies',
     pillar: 'tax',
     excerpt:
-      'SR&ED gives Canadian-controlled private corporations a refundable 35% investment tax credit on the first $4.5 million of qualifying R&D spending — and 15% non-refundable above that. If your team solves technical problems with uncertain outcomes, you probably qualify.',
+      'SR&ED gives Canadian-controlled private corporations a refundable 35% investment tax credit on the first $6 million of qualifying R&D spending — and 15% non-refundable above that. If your team solves technical problems with uncertain outcomes, you probably qualify.',
     publishedAt: '2026-01-14',
-    updatedAt: '2026-02-02',
+    updatedAt: '2026-12-17',
     readingTime: 7,
     body: [
       h2('What actually counts as SR&ED'),
@@ -17,18 +17,21 @@ export const seedArticles: Article[] = [
       callout('The test is not whether the project succeeded — it is whether competent professionals could not predict the outcome in advance. Failed experiments still generate eligible expenditures.', 'tip', 'Failed work counts'),
       h2('Credit rates for CCPCs vs other corporations'),
       table(
-        ['Claimant type', 'First $4.5M of spend', 'Above $4.5M', 'Refundable?'],
+        ['Claimant type', 'First $6M of spend', 'Above $6M', 'Refundable?'],
         [
-          ['CCPC (Canadian-controlled private corp)', '35%', '15%', 'Yes, fully refundable for most CCPCs'],
-          ['Public corp / foreign-controlled', '15%', '15%', 'No — reduces taxes payable only'],
+          ['CCPC (Canadian-controlled private corp)', '35%', '15%', 'Yes — refundable for most CCPCs'],
+          ['ECPC (eligible Canadian public corp)', '35%', '15%', 'No — non-refundable'],
+          ['Other corp / foreign-controlled', '15%', '15%', 'No — reduces taxes payable only'],
           ['Individuals / partnerships', '15%', '15%', 'Partially'],
         ]
       ),
+      callout('The $6M expenditure limit applies to tax years beginning after December 15, 2024 ($3M before). It phases out as prior-year taxable capital employed in Canada rises from $15M to $75M, and must be shared across associated corporations.', 'info', 'Limit and phase-out'),
       h2('Eligible expenditures'),
       li('Salaries and wages of employees directly performing or supervising R&D'),
       li('Materials consumed or transformed in the experimentation'),
       li('80% of payments to arm’s-length contractors doing SR&ED on your behalf'),
       li('Overhead via the proxy method (55% of direct salaries) or itemized traditional method'),
+      li('Capital expenditures on depreciable property acquired after December 15, 2024 — restored as qualified expenditures by the 2025 budget'),
       h2('The mistakes that trigger reviews'),
       p('The three most common problems: claiming a whole employee’s salary instead of their actual R&D hours, filing without contemporaneous documentation (timesheets, commits, test logs), and describing a business goal instead of a technological uncertainty in the T661 narrative.'),
       callout('Keep a lightweight log throughout the year — dated experiments, hypotheses and results. Reconstructing a year of work at filing time is where claims fall apart.', 'warn', 'Documentation habit'),
@@ -50,7 +53,7 @@ export const seedArticles: Article[] = [
     reviewedBy: 'marc-dubois',
     sources: [
       { label: 'CRA — Scientific Research and Experimental Development tax incentive program', href: 'https://www.canada.ca/en/revenue-agency/services/scientific-research-experimental-development-tax-incentive-program.html' },
-      { label: 'CRA — SR&ED policy: expenditure limit for CCPCs', href: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/itc105r2.html' },
+      { label: 'CRA — SR&ED Investment Tax Credit Policy (expenditure limit)', href: 'https://www.canada.ca/en/revenue-agency/services/scientific-research-experimental-development-tax-incentive-program/investment-tax-credit-policy.html' },
     ],
   },
   {
