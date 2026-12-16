@@ -23,8 +23,11 @@ export async function POST(req: Request) {
   try {
     const { env, ctx } = await getCloudflareContext({ async: true })
 
-    // Durable store: every lead lands in the bound private R2 bucket under leads/.
-    await env.NEXT_INC_CACHE_R2_BUCKET?.put(
+    // Durable store: prefer the dedicated LEADS_BUCKET (subscriber data kept separate from
+    // the app cache); fall back to the cache bucket's leads/ prefix until it is bound.
+    const bucket = (env as Record<string, unknown>).LEADS_BUCKET as typeof env.NEXT_INC_CACHE_R2_BUCKET | undefined
+      ?? env.NEXT_INC_CACHE_R2_BUCKET
+    await bucket?.put(
       `leads/${lead.ts.slice(0, 10)}/${lead.ts.replace(/[:.]/g, '')}-${crypto.randomUUID()}.json`,
       JSON.stringify(lead),
       { httpMetadata: { contentType: 'application/json' } }

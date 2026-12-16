@@ -6,7 +6,11 @@ import { canonicalPath } from '../src/lib/types'
 import { abs } from '../src/lib/seo'
 
 // Date the site's non-article content last changed. Bump when hub/company/legal copy is edited.
-const SITE_UPDATED = '2026-12-17'
+const SITE_UPDATED = '2026-12-10'
+
+// lastmod must never be in the future — crawlers flag it. Clamp to the build date.
+const TODAY = new Date().toISOString().slice(0, 10)
+const lastmod = (iso: string) => (iso > TODAY ? TODAY : iso)
 
 const languages = (p: string) => ({
   'en-CA': abs(p || '/'),
@@ -15,9 +19,9 @@ const languages = (p: string) => ({
 })
 
 /** Emit one <url> per locale so fr URLs are indexed as separate entries with their own loc. */
-const entry = (path: string, lastModified: string, priority: number): MetadataRoute.Sitemap => [
-  { url: abs(path || '/'), lastModified, changeFrequency: 'weekly', priority, alternates: { languages: languages(path) } },
-  { url: abs(`/fr${path}`), lastModified, changeFrequency: 'weekly', priority: Math.max(priority - 0.1, 0.1), alternates: { languages: languages(path) } },
+const entry = (path: string, date: string, priority: number): MetadataRoute.Sitemap => [
+  { url: abs(path || '/'), lastModified: lastmod(date), changeFrequency: 'weekly', priority, alternates: { languages: languages(path) } },
+  { url: abs(`/fr${path}`), lastModified: lastmod(date), changeFrequency: 'weekly', priority: Math.max(priority - 0.1, 0.1), alternates: { languages: languages(path) } },
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

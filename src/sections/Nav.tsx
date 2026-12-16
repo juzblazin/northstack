@@ -14,7 +14,10 @@ const groupHref = (g: NavGroup) => g.href ?? `/${g.label.toLowerCase()}`
 export default function Nav({ lang }: { lang: Lang }) {
   const p = lang === 'fr' ? '/fr' : ''
   const pathname = usePathname()
-  const otherPath = lang === 'fr' ? pathname.replace(/^\/fr/, '') || '/' : `/fr${pathname === '/' ? '' : pathname}`
+  // usePathname() returns the internal rewritten path ("/en/...") on EN pages — strip any
+  // locale prefix before building the other-locale URL, or we'd emit "/fr/en/...".
+  const rest = pathname.replace(/^\/(en|fr)(?=\/|$)/, '') || '/'
+  const otherPath = lang === 'fr' ? rest : `/fr${rest === '/' ? '' : rest}`
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState<string | null>(null)
   useEffect(() => {

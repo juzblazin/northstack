@@ -9,7 +9,7 @@ export const seedArticles: Article[] = [
     excerpt:
       'SR&ED gives Canadian-controlled private corporations a refundable 35% investment tax credit on the first $6 million of qualifying R&D spending — and 15% non-refundable above that. If your team solves technical problems with uncertain outcomes, you probably qualify.',
     publishedAt: '2026-01-14',
-    updatedAt: '2026-12-17',
+    updatedAt: '2026-12-16',
     readingTime: 7,
     body: [
       h2('What actually counts as SR&ED'),

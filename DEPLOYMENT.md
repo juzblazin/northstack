@@ -33,7 +33,18 @@ npm run deploy
 
 ## Newsletter signups
 
-`POST /api/lead` stores every signup durably in `northstack-opennext-cache` under the `leads/` prefix and also forwards it to `LEAD_WEBHOOK_URL` when that variable is set on the Worker (any provider endpoint — Mailchimp, Kit, Zapier, etc.). Set it as a Worker variable/secret when the email provider is chosen; it is intentionally not a `NEXT_PUBLIC_*` variable.
+`POST /api/lead` stores every signup durably in R2 and forwards it to `LEAD_WEBHOOK_URL` when that variable is set on the Worker (any provider endpoint — Mailchimp, Kit, Zapier, etc.). Set it as a Worker variable/secret when the email provider is chosen; it is intentionally not a `NEXT_PUBLIC_*` variable.
+
+**Subscriber storage is kept separate from the application cache** via a dedicated `LEADS_BUCKET` binding. One-time setup on the client account (requires R2 write — the deploy token is Worker-scoped only):
+
+1. Dashboard → R2 → Create bucket: `northstack-leads`
+2. Add to `wrangler.jsonc` next to the cache binding:
+   ```json
+   { "binding": "LEADS_BUCKET", "bucket_name": "northstack-leads" }
+   ```
+3. Redeploy (`npm run deploy`)
+
+Until the bucket exists, signups fall back to `northstack-opennext-cache` under `leads/` so nothing is lost.
 
 Run these commands on macOS or Linux. The deploy script uses OpenNext's supported `--rclone` cache upload and sets `RCLONE_S3_NO_CHECK_BUCKET=true`, as required for R2 object-only credentials. This avoids its default temporary cache-upload Worker, so the developer does not need permission to create other Workers. It does not configure Cloudflare Workers Builds or change the member's account roles.
 
