@@ -21,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, pillar, slug } = await params
   if (!isLang(lang) || !isPillar(pillar)) return {}
-  const article = await getGuideArticle(pillar, slug)
+  const article = await getGuideArticle(pillar, slug, lang)
   if (!article) return {}
   const title = article.seoMetadata?.title ?? article.title
   const path = canonicalPath(article)
@@ -40,7 +40,7 @@ export default async function GuideArticlePage({
 }) {
   const { lang, pillar, slug } = await params
   if (!isLang(lang) || !isPillar(pillar)) notFound()
-  const article = await getGuideArticle(pillar, slug)
+  const article = await getGuideArticle(pillar, slug, lang)
   if (!article) notFound()
   return <ArticlePage article={article} lang={lang} />
 }

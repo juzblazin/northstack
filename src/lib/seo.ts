@@ -4,23 +4,23 @@ import { pillars } from './pillars'
 import { provinces } from './provinces'
 import type { Lang } from '../i18n'
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://northstack.ca').replace(/\/+$/, '')
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://northstacking.com').replace(/\/+$/, '')
 export const siteName = 'NorthStack'
 export const ogImage = '/assets/og-image.png'
 
 export const abs = (path: string) => `${siteUrl}${path}`
 
-/** Locale-prefixed relative path, e.g. ('fr', '/guides') -> '/fr/guides' */
-export const localePath = (lang: Lang, path: string) => `/${lang}${path}`
+/** Locale-prefixed relative path. English is served at the root: ('en', '/guides') -> '/guides', ('fr', '/guides') -> '/fr/guides' */
+export const localePath = (lang: Lang, path: string) => (lang === 'fr' ? `/fr${path}` : path || '/')
 
-/** Absolute canonical URL for a locale-prefixed path */
+/** Absolute canonical URL for a locale path */
 export const canonicalUrl = (lang: Lang, path: string) => abs(localePath(lang, path))
 
 /** hreflang map for both locales plus x-default, for use in metadata.alternates.languages */
 export const languageAlternates = (path: string) => ({
-  'en-CA': abs(`/en${path}`),
+  'en-CA': abs(path || '/'),
   'fr-CA': abs(`/fr${path}`),
-  'x-default': abs(`/en${path}`),
+  'x-default': abs(path || '/'),
 })
 
 export interface Crumb {
@@ -29,15 +29,18 @@ export interface Crumb {
 }
 
 export const articleCrumbs = (a: Article, lang: Lang): Crumb[] => {
-  const crumbs: Crumb[] = [{ name: 'Home', href: `/${lang}` }]
+  const fr = lang === 'fr'
+  const crumbs: Crumb[] = [{ name: fr ? 'Accueil' : 'Home', href: localePath(lang, '') }]
   if (a.province) {
-    crumbs.push({ name: 'Provinces', href: `/${lang}/provinces` })
-    crumbs.push({ name: provinces[a.province].name, href: `/${lang}/provinces/${a.province}` })
+    crumbs.push({ name: 'Provinces', href: localePath(lang, '/provinces') })
+    const p = provinces[a.province]
+    crumbs.push({ name: (fr && p.fr?.name) || p.name, href: localePath(lang, `/provinces/${a.province}`) })
   } else {
-    crumbs.push({ name: 'Guides', href: `/${lang}/guides` })
-    crumbs.push({ name: pillars[a.pillar].title, href: `/${lang}/guides/${a.pillar}` })
+    crumbs.push({ name: 'Guides', href: localePath(lang, '/guides') })
+    const pl = pillars[a.pillar]
+    crumbs.push({ name: (fr && pl.fr?.title) || pl.title, href: localePath(lang, `/guides/${a.pillar}`) })
   }
-  crumbs.push({ name: a.title, href: `/${lang}${canonicalPath(a)}` })
+  crumbs.push({ name: (fr && a.fr?.title) || a.title, href: localePath(lang, canonicalPath(a)) })
   return crumbs
 }
 
@@ -65,8 +68,9 @@ export const organizationJsonLd = () => ({
 export const articleJsonLd = (a: Article, lang: Lang) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: a.title,
-  description: a.excerpt,
+  inLanguage: lang === 'fr' ? 'fr-CA' : 'en-CA',
+  headline: (lang === 'fr' && a.fr?.title) || a.title,
+  description: (lang === 'fr' && a.fr?.excerpt) || a.excerpt,
   datePublished: a.publishedAt,
   dateModified: a.updatedAt ?? a.publishedAt,
   mainEntityOfPage: canonicalUrl(lang, canonicalPath(a)),

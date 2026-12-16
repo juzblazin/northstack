@@ -10,8 +10,8 @@ import LeadForm from '@/src/components/portal/LeadForm'
 import { getArticles } from '@/src/lib/articles'
 import { pillarKeys, pillars } from '@/src/lib/pillars'
 import { provinces, provinceCodes } from '@/src/lib/provinces'
-import { canonicalUrl, faqJsonLd, languageAlternates, organizationJsonLd } from '@/src/lib/seo'
-import { homeFaqs } from '@/src/data'
+import { canonicalUrl, faqJsonLd, languageAlternates, localePath, organizationJsonLd } from '@/src/lib/seo'
+import { homeFaqs, homeFaqsFr } from '@/src/data'
 import { isLang, t } from '@/src/i18n'
 import { notFound } from 'next/navigation'
 
@@ -38,13 +38,13 @@ const MapleLeaf = ({ className }: { className?: string }) => (
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
-  const l = (h: string) => `/${lang}${h}`
-  const articles = await getArticles()
+  const l = (h: string) => localePath(lang, h)
+  const articles = await getArticles(lang)
   const latest = articles.slice(0, 6)
 
   return (
     <div className="relative overflow-x-clip">
-      <JsonLd data={faqJsonLd(homeFaqs)} />
+      <JsonLd data={faqJsonLd(lang === 'fr' ? homeFaqsFr : homeFaqs)} />
       <JsonLd data={organizationJsonLd()} />
 
       {/* Hero */}
@@ -131,7 +131,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                     <ProvinceFlag code={c} className="h-auto w-9 shrink-0" />
                     <span className="font-mono text-[11.5px] tracking-[0.14em] text-muted uppercase">{c}</span>
                   </div>
-                  <h3 className="mt-4 text-[19px] font-semibold tracking-tight">{p.name}</h3>
+                  <h3 className="mt-4 text-[19px] font-semibold tracking-tight">{(lang === 'fr' && p.fr?.name) || p.name}</h3>
                   <dl className="mt-3 flex flex-col gap-1.5 text-[12.5px] text-ink-soft">
                     <div className="flex justify-between"><dt>{lang === 'fr' ? 'Taxe de vente' : 'Sales tax'}</dt><dd className="font-medium text-ink">{p.salesTax.rate}</dd></div>
                     <div className="flex justify-between"><dt>{lang === 'fr' ? 'Taux PME' : 'Small biz rate'}</dt><dd className="font-medium text-ink">{p.smallBizRate}</dd></div>
@@ -197,7 +197,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           <Reveal>
             <h2 id="faq" className="display-lg text-[40px] sm:text-[52px] md:sticky md:top-32">{lang === 'fr' ? 'Bonnes' : 'Good'}<br /><span className="text-grad">questions.</span></h2>
           </Reveal>
-          <Faq items={homeFaqs} />
+          <Faq items={lang === 'fr' ? homeFaqsFr : homeFaqs} />
         </div>
       </section>
 
@@ -213,7 +213,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               <h2 className="display-lg mx-auto mt-6 max-w-[720px] text-[40px] sm:text-[56px]">{lang === 'fr' ? 'Nouveaux guides, dès leur parution.' : 'New guides, as they ship.'}</h2>
               <p className="mx-auto mt-4 max-w-[520px] text-[17px] text-white/75 light:text-ink-soft">{lang === 'fr' ? 'Un courriel pratique par mois — seuils, subventions, choix de stack. Pas de blabla.' : 'One practical email a month — threshold changes, grant windows, stack picks. No fluff, no dailies.'}</p>
               <div className="mx-auto mt-8 max-w-[520px] text-left">
-                <LeadForm source="homepage" compact />
+                <LeadForm source="homepage" lang={lang} compact />
               </div>
             </div>
           </div>

@@ -60,8 +60,9 @@ function ComparisonTable({ value }: { value: TableValue }) {
 
 const localize = (href: string, lang?: Lang) => {
   if (!lang || href.startsWith('//')) return href
-  const internal = /^\/(guides|provinces|tools)(\/|\?|#|$)/.test(href) || /^\/(\?|#|$)/.test(href)
-  return internal ? `/${lang}${href === '/' ? '' : href}` : href
+  const internal = /^\/(guides|provinces|tools|about|authors|editorial-policy|contact)(\/|\?|#|$)/.test(href) || /^\/(\?|#|$)/.test(href)
+  if (!internal) return href
+  return lang === 'fr' ? `/fr${href === '/' ? '' : href}` : href
 }
 
 function CtaBlock({ value, lang }: { value: CtaValue; lang?: Lang }) {

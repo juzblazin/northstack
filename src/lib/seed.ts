@@ -1,25 +1,5 @@
 import type { Article } from './types'
-
-let k = 0
-const key = () => `k${k++}`
-
-const p = (text: string) => ({
-  _type: 'block' as const, _key: key(), style: 'normal', markDefs: [],
-  children: [{ _type: 'span' as const, _key: key(), text, marks: [] }],
-})
-const h2 = (text: string) => ({ ...p(text), style: 'h2' })
-const li = (text: string, listItem: 'bullet' | 'number' = 'bullet') => ({
-  ...p(text), listItem, level: 1,
-})
-const callout = (body: string, tone: 'info' | 'warn' | 'tip' = 'info', title?: string) => ({
-  _type: 'callout' as const, _key: key(), tone, title, body,
-})
-const table = (columns: string[], rows: string[][]) => ({
-  _type: 'comparisonTable' as const, _key: key(), columns, rows,
-})
-const cta = (heading: string, body: string, buttonLabel: string, href: string) => ({
-  _type: 'cta' as const, _key: key(), heading, body, buttonLabel, href,
-})
+import { p, h2, li, callout, table, cta } from './blocks'
 
 export const seedArticles: Article[] = [
   {
@@ -27,7 +7,7 @@ export const seedArticles: Article[] = [
     title: 'SR&ED Tax Credits for Canadian Small Businesses: What Qualifies',
     pillar: 'tax',
     excerpt:
-      'SR&ED gives Canadian-controlled private corporations a refundable 35% investment tax credit on the first $3 million of qualifying R&D spending — and 15% non-refundable above that. If your team solves technical problems with uncertain outcomes, you probably qualify.',
+      'SR&ED gives Canadian-controlled private corporations a refundable 35% investment tax credit on the first $4.5 million of qualifying R&D spending — and 15% non-refundable above that. If your team solves technical problems with uncertain outcomes, you probably qualify.',
     publishedAt: '2026-01-14',
     updatedAt: '2026-02-02',
     readingTime: 7,
@@ -37,7 +17,7 @@ export const seedArticles: Article[] = [
       callout('The test is not whether the project succeeded — it is whether competent professionals could not predict the outcome in advance. Failed experiments still generate eligible expenditures.', 'tip', 'Failed work counts'),
       h2('Credit rates for CCPCs vs other corporations'),
       table(
-        ['Claimant type', 'First $3M of spend', 'Above $3M', 'Refundable?'],
+        ['Claimant type', 'First $4.5M of spend', 'Above $4.5M', 'Refundable?'],
         [
           ['CCPC (Canadian-controlled private corp)', '35%', '15%', 'Yes, fully refundable for most CCPCs'],
           ['Public corp / foreign-controlled', '15%', '15%', 'No — reduces taxes payable only'],
@@ -67,6 +47,11 @@ export const seedArticles: Article[] = [
       description: 'What qualifies for SR&ED in Canada, the 35% refundable credit for CCPCs, eligible expenses, provincial stacking, and the documentation habits that survive CRA review.',
     },
     related: ['gst-pst-hst-sales-tax-provinces', 'nrc-irap-vs-canexport'],
+    reviewedBy: 'marc-dubois',
+    sources: [
+      { label: 'CRA — Scientific Research and Experimental Development tax incentive program', href: 'https://www.canada.ca/en/revenue-agency/services/scientific-research-experimental-development-tax-incentive-program.html' },
+      { label: 'CRA — SR&ED policy: expenditure limit for CCPCs', href: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/itc105r2.html' },
+    ],
   },
   {
     slug: 'gst-pst-hst-sales-tax-provinces',
@@ -87,7 +72,8 @@ export const seedArticles: Article[] = [
           ['Quebec', 'GST + QST', '5% + 9.975%', 'CRA + Revenu Québec'],
           ['Saskatchewan', 'GST + PST', '5% + 6%', 'CRA + SK'],
           ['Manitoba', 'GST + RST', '5% + 7%', 'CRA + MB'],
-          ['Atlantic provinces', 'HST', '15%', 'CRA'],
+          ['Nova Scotia', 'HST', '14%', 'CRA'],
+          ['NB, PEI, Newfoundland', 'HST', '15%', 'CRA'],
         ]
       ),
       h2('Place of supply: whose rate you charge'),
@@ -111,6 +97,11 @@ export const seedArticles: Article[] = [
       description: 'Which sales tax to charge in each Canadian province, the $30,000 small supplier threshold, place of supply rules, and separate PST/QST registrations for remote sellers.',
     },
     related: ['bc-employer-health-tax', 'ontario-hst-ecommerce-thresholds'],
+    reviewedBy: 'marc-dubois',
+    sources: [
+      { label: 'CRA — When to register for and start charging the GST/HST', href: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/register-a-gst-hst-account.html' },
+      { label: 'Revenu Québec — Registering for the QST', href: 'https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/registering-for-the-gst-and-qst/' },
+    ],
   },
   {
     slug: 'cloud-hosting-under-50-canadian-smb',
@@ -156,6 +147,11 @@ export const seedArticles: Article[] = [
       description: 'A realistic under-$50 cloud stack for Canadian small businesses: VPS, database, storage and CDN picks, Canadian regions for data residency, and the USD billing trap.',
     },
     related: ['canadian-data-residency-saas', 'nrc-irap-vs-canexport'],
+    reviewedBy: 'daniel-ng',
+    sources: [
+      { label: 'AWS — Canada (Central) region', href: 'https://aws.amazon.com/about-aws/global-infrastructure/regions_az/' },
+      { label: 'OVHcloud — Canadian datacentres', href: 'https://www.ovhcloud.com/en-ca/about-us/global-infrastructure/datacenter/' },
+    ],
   },
   {
     slug: 'canadian-data-residency-saas',
@@ -199,6 +195,11 @@ export const seedArticles: Article[] = [
       description: 'Do Canadian SMBs need data residency? What PIPEDA, Quebec Law 25 and public-sector rules actually require, plus which cloud and SaaS vendors offer Canadian regions.',
     },
     related: ['cloud-hosting-under-50-canadian-smb', 'contractor-vs-employee-canada'],
+    reviewedBy: 'daniel-ng',
+    sources: [
+      { label: 'Office of the Privacy Commissioner — PIPEDA', href: 'https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/' },
+      { label: 'Commission d’accès à l’information — Law 25 obligations', href: 'https://www.cai.gouv.qc.ca/english/' },
+    ],
   },
   {
     slug: 'contractor-vs-employee-canada',
@@ -247,13 +248,18 @@ export const seedArticles: Article[] = [
       description: 'How CRA and provincial bodies decide contractor vs employee, the four-factor test, misclassification costs, and how to structure engagements that survive review.',
     },
     related: ['ontario-vs-bc-employment-standards', 'bc-employer-health-tax'],
+    reviewedBy: 'elise-fontaine',
+    sources: [
+      { label: 'CRA — Employee or self-employed? (RC4110)', href: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4110.html' },
+      { label: 'Canada.ca — CPP/EI rulings for workers and payers', href: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html' },
+    ],
   },
   {
     slug: 'ontario-vs-bc-employment-standards',
     title: 'Ontario vs BC Employment Standards: Payroll Differences That Matter',
     pillar: 'operations',
     excerpt:
-      'Ontario and BC both require 4–6% vacation accrual and overtime after 40–44 weekly hours — but BC adds 8-hour daily overtime, different statutory holidays, and a mandatory 10-day sick-leave floor Ontario lacks. One payroll config does not fit both.',
+      'Ontario and BC both require 4–6% vacation accrual and overtime after 40–44 weekly hours — but BC adds 8-hour daily overtime, different statutory holidays, and paid sick days Ontario lacks. One payroll config does not fit both.',
     publishedAt: '2026-01-22',
     readingTime: 7,
     body: [
@@ -261,7 +267,7 @@ export const seedArticles: Article[] = [
       table(
         ['Rule', 'Ontario', 'British Columbia'],
         [
-          ['Minimum wage (2025/26)', '$17.60/hr (Oct 2025)', '$17.85/hr (Jun 2025)'],
+          ['Minimum wage (2026)', '$17.95/hr (Oct 2026)', '$18.25/hr (Jun 2026)'],
           ['Weekly overtime trigger', 'After 44 hrs', 'After 40 hrs'],
           ['Daily overtime trigger', 'None (weekly only)', 'After 8 hrs; 2x after 12 hrs'],
           ['Vacation', '4% (<5 yrs), 6% (5+ yrs)', '4% (<5 yrs), 6% (5+ yrs)'],
@@ -292,6 +298,11 @@ export const seedArticles: Article[] = [
       description: 'Key ESA differences between Ontario and BC for payroll: overtime triggers, vacation, sick days, stat holidays, termination notice and employer health tax thresholds.',
     },
     related: ['contractor-vs-employee-canada', 'ontario-hst-ecommerce-thresholds'],
+    reviewedBy: 'elise-fontaine',
+    sources: [
+      { label: 'Ontario.ca — Your guide to the Employment Standards Act', href: 'https://www.ontario.ca/document/your-guide-employment-standards-act-0' },
+      { label: 'Government of BC — Employment standards', href: 'https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards' },
+    ],
   },
   {
     slug: 'nrc-irap-vs-canexport',
@@ -334,6 +345,11 @@ export const seedArticles: Article[] = [
       description: 'IRAP vs CanExport compared for Canadian small businesses: what each funds, cost-share rates, eligibility, SR&ED interaction and how to sequence both.',
     },
     related: ['bc-small-business-grants-stack', 'sred-tax-credits-canadian-smb'],
+    reviewedBy: 'sophie-tremblay',
+    sources: [
+      { label: 'National Research Council — Industrial Research Assistance Program', href: 'https://nrc.canada.ca/en/support-technology-innovation' },
+      { label: 'Trade Commissioner Service — CanExport SMEs', href: 'https://www.tradecommissioner.gc.ca/funding-financement/canexport/sme-pme/index.aspx?lang=eng' },
+    ],
   },
   {
     slug: 'bc-employer-health-tax',
@@ -375,6 +391,10 @@ export const seedArticles: Article[] = [
       description: 'BC EHT explained for small businesses: the $500,000 exemption, 2.925% rate, what counts as remuneration, instalments and eTaxBC registration.',
     },
     related: ['ontario-vs-bc-employment-standards', 'gst-pst-hst-sales-tax-provinces'],
+    reviewedBy: 'marc-dubois',
+    sources: [
+      { label: 'Government of BC — Employer health tax', href: 'https://www2.gov.bc.ca/gov/content/taxes/employer-health-tax' },
+    ],
   },
   {
     slug: 'ontario-hst-ecommerce-thresholds',
@@ -382,7 +402,7 @@ export const seedArticles: Article[] = [
     pillar: 'tax',
     province: 'on',
     excerpt:
-      'Ontario e-commerce sellers register for HST once worldwide taxable sales pass $30,000, then charge the customer’s province rate — 13% in Ontario, 5% to Alberta, 15% to Nova Scotia. Marketplace-facilitated sales are usually collected for you.',
+      'Ontario e-commerce sellers register for HST once worldwide taxable sales pass $30,000, then charge the customer’s province rate — 13% in Ontario, 5% to Alberta, 14% to Nova Scotia. Marketplace-facilitated sales are usually collected for you.',
     publishedAt: '2026-01-25',
     readingTime: 6,
     body: [
@@ -409,6 +429,11 @@ export const seedArticles: Article[] = [
       description: 'HST rules for Ontario e-commerce sellers: the $30,000 threshold, destination-based rates, marketplace collection, input tax credits and Quick Method election.',
     },
     related: ['gst-pst-hst-sales-tax-provinces', 'bc-employer-health-tax'],
+    reviewedBy: 'marc-dubois',
+    sources: [
+      { label: 'CRA — GST/HST for e-commerce and digital economy businesses', href: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html' },
+      { label: 'CRA — GST/HST rates by province (place of supply)', href: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022.html' },
+    ],
   },
   {
     slug: 'alberta-corporate-tax-small-business',
@@ -452,6 +477,11 @@ export const seedArticles: Article[] = [
       description: 'Alberta corporate tax for small businesses: the 11% combined small business rate, $500K limit, AT1 filing, passive income grind and salary vs dividend basics.',
     },
     related: ['gst-pst-hst-sales-tax-provinces', 'sred-tax-credits-canadian-smb'],
+    reviewedBy: 'marc-dubois',
+    sources: [
+      { label: 'Government of Alberta — Corporate income tax', href: 'https://www.alberta.ca/corporate-income-tax' },
+      { label: 'CRA — Small business deduction', href: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/business-tax-credits/small-business-deduction.html' },
+    ],
   },
   {
     slug: 'qst-registration-non-quebec-sellers',
@@ -488,6 +518,10 @@ export const seedArticles: Article[] = [
       description: 'Do you need to register for QST? The specified registration system for Canadian sellers outside Quebec, the $30K threshold, and the Revenu Québec filing basics.',
     },
     related: ['gst-pst-hst-sales-tax-provinces', 'canadian-data-residency-saas'],
+    reviewedBy: 'marc-dubois',
+    sources: [
+      { label: 'Revenu Québec — Suppliers outside Québec: specified QST registration', href: 'https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/special-registration-rules/' },
+    ],
   },
   {
     slug: 'bc-small-business-grants-stack',
@@ -532,5 +566,10 @@ export const seedArticles: Article[] = [
       description: 'How to stack BC small business funding: Innovate BC programs, NRC IRAP, provincial SR&ED and CanExport — sequenced so each funds a different stage.',
     },
     related: ['nrc-irap-vs-canexport', 'bc-employer-health-tax'],
+    reviewedBy: 'sophie-tremblay',
+    sources: [
+      { label: 'Innovate BC — Programs', href: 'https://innovatebc.ca/programs/' },
+      { label: 'PacifiCan — Funding programs', href: 'https://www.canada.ca/en/pacific-economic-development.html' },
+    ],
   },
 ]

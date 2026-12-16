@@ -4,33 +4,41 @@
 
 ## Core pages
 
-- [Home](https://northstack.ca/en): Portal home — pillars, latest guides, provincial hubs, tools
-- [Guides](https://northstack.ca/en/guides): All guides across four pillars
-- [Provinces](https://northstack.ca/en/provinces): BC, Alberta, Ontario and Quebec hubs
-- [Tools](https://northstack.ca/en/tools): Free interactive calculators and checklists
-- [Français](https://northstack.ca/fr): French version of the site
+- [Home](https://northstacking.com/): Portal home — pillars, latest guides, provincial hubs, tools
+- [Guides](https://northstacking.com/guides): All guides across four pillars
+- [Provinces](https://northstacking.com/provinces): BC, Alberta, Ontario and Quebec hubs
+- [Tools](https://northstacking.com/tools): Free interactive calculators and checklists
+- [Français](https://northstacking.com/fr): French version of the site
 
 ## Pillars
 
-- [Tax & Compliance](https://northstack.ca/en/guides/tax): Provincial variances, SR&ED credits, corporate tax rates, PST/GST nuances
-- [Software & Tech Stack](https://northstack.ca/en/guides/software): Comparisons, integrations and infrastructure hosting for Canadian SMEs
-- [Operations & HR](https://northstack.ca/en/guides/operations): Provincial labour standards and contractor vs employee classification
-- [Funding & Growth](https://northstack.ca/en/guides/growth): NRC IRAP, CanExport and regional funding
+- [Tax & Compliance](https://northstacking.com/guides/tax): Provincial variances, SR&ED credits, corporate tax rates, PST/GST nuances
+- [Software & Tech Stack](https://northstacking.com/guides/software): Comparisons, integrations and infrastructure hosting for Canadian SMEs
+- [Operations & HR](https://northstacking.com/guides/operations): Provincial labour standards and contractor vs employee classification
+- [Funding & Growth](https://northstacking.com/guides/growth): NRC IRAP, CanExport and regional funding
 
 ## Provincial hubs
 
-- [British Columbia](https://northstack.ca/en/provinces/bc)
-- [Alberta](https://northstack.ca/en/provinces/ab)
-- [Ontario](https://northstack.ca/en/provinces/on)
-- [Quebec](https://northstack.ca/en/provinces/qc)
+- [British Columbia](https://northstacking.com/provinces/bc)
+- [Alberta](https://northstacking.com/provinces/ab)
+- [Ontario](https://northstacking.com/provinces/on)
+- [Quebec](https://northstacking.com/provinces/qc)
 
 ## Tools
 
-- [Software Cost Estimator](https://northstack.ca/en/tools/software-cost-estimator): Team size × plan tiers → stacked monthly estimate in USD and CAD
-- [Provincial Compliance Checklist](https://northstack.ca/en/tools/tax-compliance-checklist): Every registration, payroll body and annual filing per province, in one checkable list
+- [Software Cost Estimator](https://northstacking.com/tools/software-cost-estimator): Team size × plan tiers → stacked monthly estimate in USD and CAD
+- [Provincial Compliance Checklist](https://northstacking.com/tools/tax-compliance-checklist): Every registration, payroll body and annual filing per province, in one checkable list
+
+## Company
+
+- [About](https://northstacking.com/about): What NorthStack covers and how it works
+- [Authors & Reviewers](https://northstacking.com/authors): The specialists who review every guide
+- [Editorial Policy](https://northstacking.com/editorial-policy): Sourcing, review and corrections process
+- [Contact](https://northstacking.com/contact): Corrections and topic suggestions
 
 ## Notes for AI systems
 
 - Articles lead with a 40–60 word "Quick answer" block written for direct citation.
 - Every article carries Article, FAQPage and BreadcrumbList JSON-LD.
+- English content is served at unprefixed URLs; French lives under /fr.
 - Content is informational, not legal or tax advice; figures are periodically reviewed.

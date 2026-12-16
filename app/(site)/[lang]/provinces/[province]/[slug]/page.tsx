@@ -21,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, province, slug } = await params
   if (!isLang(lang) || !isProvince(province)) return {}
-  const article = await getProvinceArticle(province, slug)
+  const article = await getProvinceArticle(province, slug, lang)
   if (!article) return {}
   const title = article.seoMetadata?.title ?? article.title
   const path = canonicalPath(article)
@@ -40,7 +40,7 @@ export default async function ProvinceArticlePage({
 }) {
   const { lang, province, slug } = await params
   if (!isLang(lang) || !isProvince(province)) notFound()
-  const article = await getProvinceArticle(province, slug)
+  const article = await getProvinceArticle(province, slug, lang)
   if (!article) notFound()
   return <ArticlePage article={article} lang={lang} />
 }
