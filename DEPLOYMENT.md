@@ -33,25 +33,8 @@ npm run deploy
 
 ## Newsletter signups
 
-`POST /api/lead` stores every signup durably in R2 and forwards it to `LEAD_WEBHOOK_URL` when that variable is set on the Worker (any provider endpoint — Mailchimp, Kit, Zapier, etc.). Set it as a Worker variable/secret when the email provider is chosen; it is intentionally not a `NEXT_PUBLIC_*` variable.
-
-**Subscriber storage is kept separate from the application cache** via a dedicated `LEADS_BUCKET` binding. One-time setup on the client account (requires R2 write — the deploy token is Worker-scoped only):
-
-1. Dashboard → R2 → Create bucket: `northstack-leads`
-2. Add to `wrangler.jsonc` next to the cache binding:
-   ```json
-   { "binding": "LEADS_BUCKET", "bucket_name": "northstack-leads" }
-   ```
-3. Redeploy (`npm run deploy`)
-
-Until the bucket exists, signups fall back to `northstack-opennext-cache` under `leads/` so nothing is lost.
+Keep the private northstack-leads bucket bound as LEADS_BUCKET on every deployment. The email, source and first signup timestamp are stored only in this bucket. The application uses a deterministic key for repeat submissions and returns HTTP 503 if storage is unavailable. No external newsletter provider is configured. Never give the deployment cache uploader access to subscriber records.
 
 Run these commands on macOS or Linux. The deploy script uses OpenNext's supported `--rclone` cache upload and sets `RCLONE_S3_NO_CHECK_BUCKET=true`, as required for R2 object-only credentials. This avoids its default temporary cache-upload Worker, so the developer does not need permission to create other Workers. It does not configure Cloudflare Workers Builds or change the member's account roles.
 
 Sources: [OpenNext CLI](https://opennext.js.org/cloudflare/cli), [Cloudflare Worker permissions](https://developers.cloudflare.com/workers/authorization/), [R2 authentication](https://developers.cloudflare.com/r2/api/tokens/), [Rclone with R2 object permissions](https://developers.cloudflare.com/r2/examples/rclone/).
-
-## Current review state
-
-This code change is local on `codex/northstacking-cloudflare-scope`. It has not been pushed to the upstream repository. The current live site still serves the original Hello World starter; the application in this repository has not been published by this setup.
-
-Local verification completed: production build (58 static pages), Wrangler deployment dry run, binding type generation, and the deployment CLI's `--rclone` option. The issued Worker token is active and can list Northstacking's versions; access to another Worker was rejected. R2 listing, upload, readback, and cleanup passed with the bucket credentials; access to another bucket returned 403. The full application deployment and live application behavior remain unverified.

@@ -10,6 +10,10 @@
   },
   "r2_buckets": [
     {
+      "binding": "LEADS_BUCKET",
+      "bucket_name": "northstack-leads",
+    },
+    {
       "binding": "NEXT_INC_CACHE_R2_BUCKET",
       "bucket_name": "northstack-opennext-cache",
     },
